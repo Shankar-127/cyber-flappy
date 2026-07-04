@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Flappy - Neon Arcade Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for futuristic cyberpunk look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Background Grid Effect -->
+        <div class="grid-bg"></div>
+        <div class="scanlines"></div>
+
+        <div id="game-wrapper">
+            <!-- Canvas for Game Rendering -->
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+            <!-- Menu Overlay -->
+            <div id="menu-overlay" class="overlay active">
+                <div class="glass-panel">
+                    <h1 class="game-title">CYBER<br><span class="neon-text">FLAPPY</span></h1>
+                    <p class="tagline">BYPASS THE SYSTEM GRID</p>
+
+                    <!-- High Score -->
+                    <div class="score-display">
+                        <span class="label">HIGH SCORE</span>
+                        <span id="menu-high-score" class="value">000</span>
+                    </div>
+
+                    <!-- Skin Selector -->
+                    <div class="skin-selector-container">
+                        <h3>SELECT SYSTEM CORE</h3>
+                        <div class="skin-options">
+                            <button class="skin-btn active" data-skin="neon-cyan" style="--skin-color: #00f0ff;">
+                                <span class="dot"></span> CYAN
+                            </button>
+                            <button class="skin-btn" data-skin="neon-magenta" style="--skin-color: #ff007f;">
+                                <span class="dot"></span> RUBY
+                            </button>
+                            <button class="skin-btn" data-skin="neon-gold" style="--skin-color: #ffbd00;">
+                                <span class="dot"></span> GOLD
+                            </button>
+                            <button class="skin-btn" data-skin="neon-emerald" style="--skin-color: #00ff66;">
+                                <span class="dot"></span> EMERALD
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controls info -->
+                    <div class="controls-info">
+                        <p>TAP / SPACE / CLICK TO JUMP</p>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button id="start-btn" class="cyber-btn">
+                        <span class="btn-text">INITIALIZE RUN</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- In-game HUD -->
+            <div id="hud-overlay" class="hud hidden">
+                <div class="hud-top">
+                    <div class="hud-score">
+                        <span class="label">GRID SCORE</span>
+                        <div id="current-score" class="score-num">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameover-overlay" class="overlay hidden">
+                <div class="glass-panel crash-panel">
+                    <h2 class="crash-title">SYSTEM<br><span class="neon-crash-text">CRASHED</span></h2>
+                    
+                    <div class="results-container">
+                        <div class="result-row">
+                            <span class="label">FINAL SCORE</span>
+                            <span id="final-score" class="value">000</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="label">BEST RECORD</span>
+                            <span id="best-score" class="value">000</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-container">
+                        <p id="crash-stats">Pillars cleared: 0</p>
+                    </div>
+
+                    <!-- Restart Button -->
+                    <button id="restart-btn" class="cyber-btn restart">
+                        <span class="btn-text">REBOOT RUN</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Script -->
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+/* CSS Custom Properties / Theme Tokens */
+:root {
+    --bg-dark: #070814;
+    --bg-grid: #0d0f26;
+    --neon-cyan: #00f0ff;
+    --neon-magenta: #ff007f;
+    --neon-gold: #ffbd00;
+    --neon-emerald: #00ff66;
+    --neon-purple: #b026ff;
+    --text-white: #ffffff;
+    --text-muted: #778ca3;
+    
+    /* Glow shadows */
+    --cyan-glow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+    --magenta-glow: 0 0 8px rgba(255, 0, 127, 0.6), 0 0 20px rgba(255, 0, 127, 0.3);
+    --gold-glow: 0 0 8px rgba(255, 189, 0, 0.6), 0 0 20px rgba(255, 189, 0, 0.3);
+    --emerald-glow: 0 0 8px rgba(0, 255, 102, 0.6), 0 0 20px rgba(0, 255, 102, 0.3);
+    --purple-glow: 0 0 8px rgba(176, 38, 255, 0.6), 0 0 20px rgba(176, 38, 255, 0.3);
+    --panel-glow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* App Container and Overlays */
+#app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    z-index: 1;
+}
+
+/* Parallax Cyberpunk Grid Background */
+.grid-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(13, 15, 38, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 15, 38, 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    z-index: -2;
+    animation: grid-scroll 20s linear infinite;
+}
+
+@keyframes grid-scroll {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 80px;
+    }
+}
+
+/* CRT Scanlines Retro Screen Overlay */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Game Outer Wrapper */
+#game-wrapper {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), var(--panel-glow);
+    border: 2px solid rgba(0, 240, 255, 0.2);
+    background-color: #05060f;
+}
+
+/* Game Canvas */
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #03040a;
+}
+
+/* Base style for UI Screens */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    transition: opacity 0.4s ease, visibility 0.4s;
+    background: rgba(3, 4, 10, 0.6);
+}
+
+.overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Glassmorphism Panel Container */
+.glass-panel {
+    width: 85%;
+    max-width: 340px;
+    padding: 30px 24px;
+    background: rgba(10, 12, 28, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--panel-glow);
+    text-align: center;
+    animation: panel-fade-in 0.5s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes panel-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Typography styles */
+.game-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    margin-bottom: 5px;
+    color: var(--text-white);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.neon-text {
+    color: var(--neon-cyan);
+    text-shadow: var(--cyan-glow);
+    animation: neon-flicker 3s infinite alternate;
+}
+
+@keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: var(--cyan-glow);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+.tagline {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Score displays */
+.score-display {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.score-display .label, .result-row .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.score-display .value, .result-row .value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--neon-gold);
+    text-shadow: var(--gold-glow);
+}
+
+/* Skins customizer */
+.skin-selector-container {
+    margin-bottom: 25px;
+}
+
+.skin-selector-container h3 {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.skin-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.skin-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    color: var(--text-white);
+    padding: 8px 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.skin-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--skin-color);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.skin-btn .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--skin-color);
+    box-shadow: 0 0 6px var(--skin-color);
+}
+
+.skin-btn.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--skin-color);
+    box-shadow: 0 0 10px rgba(var(--skin-color), 0.3), inset 0 0 5px rgba(var(--skin-color), 0.2);
+    color: var(--skin-color);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Controls Info */
+.controls-info {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Cyberpunk Glitchy Button */
+.cyber-btn {
+    position: relative;
+    width: 100%;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    border: none;
+    border-radius: 8px;
+    color: var(--text-white);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.cyber-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.7);
+}
+
+.cyber-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.cyber-btn.restart {
+    background: linear-gradient(135deg, var(--neon-magenta), var(--neon-purple));
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.cyber-btn.restart:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.7);
+}
+
+/* HUD Overlay */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.3s;
+}
+
+.hud.hidden {
+    opacity: 0;
+}
+
+.hud-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-score {
+    text-align: center;
+    background: rgba(10, 12, 28, 0.7);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    padding: 8px 24px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hud-score .label {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    font-weight: 700;
+}
+
+.score-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--text-white);
+    text-shadow: var(--cyan-glow);
+    margin-top: -2px;
+}
+
+/* Crash / Game Over Overlay styling */
+.crash-panel {
+    border-color: rgba(255, 0, 127, 0.25);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.15), var(--panel-glow);
+}
+
+.crash-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    margin-bottom: 5px;
+    color: var(--text-white);
+}
+
+.neon-crash-text {
+    color: var(--neon-magenta);
+    text-shadow: var(--magenta-glow);
+}
+
+.results-container {
+    margin: 25px 0 20px 0;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.result-row:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.result-row:last-child {
+    border-radius: 0 0 8px 8px;
+    border-bottom: none;
+}
+
+.stats-container {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Animations and Responsive scaling */
+@media (max-height: 650px) {
+    #game-wrapper {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 420px) {
+    #game-wrapper {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    body {
+        background-color: #03040a;
+    }
+}
